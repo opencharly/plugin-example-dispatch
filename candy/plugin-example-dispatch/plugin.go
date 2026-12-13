@@ -28,8 +28,6 @@ import (
 //go:embed schema/*.cue
 var schemaFS embed.FS
 
-const calver = "2026.181.0001"
-
 // NewProvider returns the exampledispatch provider.
 func NewProvider() pb.ProviderServer { return &provider{} }
 
@@ -37,8 +35,9 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // exampledispatchpeer) via sdk.NewMeta → BuildCapabilities. (The F10 reverse legs are
 // the SDK Executor's InvokeProvider/HostBuild — no extra capability surface; the verb is
 // driven WITH an executor.)
+// The release Describe serves is the one the build injects (D-PLUG-3).
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta(calver,
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{
 			{Class: "verb", Word: "exampledispatch", InputDef: "#ExampledispatchInput"},
 			{Class: "verb", Word: "exampledispatchpeer"}, // the OUT-OF-PROCESS InvokeProvider target (no plugin_input)
